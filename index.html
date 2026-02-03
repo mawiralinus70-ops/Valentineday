@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #c2185b; /* dark pink */
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 60px;
+    font-size: 2.8em;
+    letter-spacing: 3px;
+  }
+
+  .btn {
+    font-size: 2em;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 20px;
+    z-index: 5;
+  }
+
+  #yesBtn {
+    background: red;
+    color: white;
+  }
+
+  #noBtn {
+    background: grey;
+    color: white;
+    position: absolute;
+  }
+
+  #yayScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #ff69b4;
+    color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  footer {
+    margin-top: 30px;
+    font-size: 1em;
+  }
+
+  /* Falling hearts */
+  .heart {
+    position: absolute;
+    font-size: 2em;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>WILL YOU BE MY VALENTINE BABE 🌹</h1>
+
+<button id="yesBtn" class="btn">YES ❤️</button>
+<button id="noBtn" class="btn">NO 😅</button>
+
+<div id="yayScreen">
+  <video width="220" autoplay loop muted>
+    <source src="https://media.tenor.com/6ZK6wC8nZ1UAAAPo/happy-dance-man.mp4" type="video/mp4">
+  </video>
+
+  <h1>YAYYYY!!! 🎉🥳</h1>
+
+  <footer>Made with love by Linus ❤️</footer>
+</div>
+
+<audio id="wowSound">
+  <source src="https://www.myinstants.com/media/sounds/wow.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const yayScreen = document.getElementById("yayScreen");
+const wowSound = document.getElementById("wowSound");
+
+// NO button escapes everywhere (hover + tap)
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// YES button
+yesBtn.addEventListener("click", () => {
+  yayScreen.style.display = "flex";
+  wowSound.play();
+  createHearts();
+});
+
+// hearts animation
+function createHearts() {
+  for (let i = 0; i < 50; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = 20 + Math.random() * 30 + "px";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
